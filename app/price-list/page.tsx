@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/price-list" },
   title: "Mitigation & Contracting Price List",
   description:
     "Chicago mitigation and premium contracting rates for emergency water damage, drying, rebuild, flooring, drywall, kitchen & bath, and waterproofing.",

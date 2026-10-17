@@ -16,6 +16,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: { absolute: "Shield Water Damage Restoration and Repairs | 24/7 Emergency | Chicago" },
+  alternates: { canonical: "/" },
 };
 
 const HOME_TRADES = TRADES.slice(0, 6);

@@ -1,7 +1,7 @@
 "use client";
 
 import { FIRM } from "@/lib/firm";
-import { trackContactConversion, trackEmailClick, trackPhoneClick } from "@/lib/track-conversion";
+import { trackEmailClick, trackPhoneClick } from "@/lib/track-conversion";
 import { Phone } from "lucide-react";
 import { useState } from "react";
 
@@ -13,8 +13,8 @@ export function PhoneBanner() {
     try {
       await navigator.clipboard.writeText(text);
       if (isPhone) {
+        // Copying the number is not a call: analytics only, no Contact conversion.
         trackPhoneClick();
-        trackContactConversion();
         setCopiedPhone(true);
         setTimeout(() => setCopiedPhone(false), 1500);
       } else {

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { SERVICE_PHOTO, ServicePageFrame } from "@/components/service-page-frame";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/terms" },
   title: 'Terms & Conditions',
   description: 'Terms and conditions for Shield Water Damage Restoration and Repairs (Felicita Group LLC): emergency call-out, water extraction, drying equipment, and mitigation policies for Chicago water damage services.',
 };

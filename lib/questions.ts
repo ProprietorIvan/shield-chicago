@@ -1,4 +1,6 @@
-export const QUESTIONS = [
+export type Question = { q: string; a: string };
+
+export const QUESTIONS: Question[] = [
   {
     q: "How fast can a crew reach my block?",
     a: "Inside Chicago we aim to be on site in under an hour when the board is clear. During a citywide cloudburst the queue is real — you still get a live person, a window, and the next truck that is free.",
@@ -24,11 +26,24 @@ export const QUESTIONS = [
     a: "If it is safe: kill power to wet rooms, stop the water at the valve, lift what you can onto blocks, and photograph everything. Do not mix sewage with a household vacuum. Do not run the HVAC until we say the coils are not feeding the rest of the house.",
   },
   {
-    q: "Are you the New York shop?",
-    a: "Shield Chicago is the Chicago operation — same trade, this city’s buildings, this city’s sewers. The site, the copy, and the dispatch are built for Illinois, not a relabeled coastal page.",
+    q: "Are you a local Chicago crew?",
+    a: "Yes. Shield Chicago dispatches from Center Dispatch on Carroll Avenue — Chicago crews and trucks that work this city’s bungalows, two-flats, and high-rises, and its combined sewers, every day.",
   },
   {
     q: "Do you mold-treat as part of a water job?",
     a: "If the loss sat long enough to colonize, we address it as part of the dry-out and rebuild. Cosmetic fogging over wet board is not a service we sell.",
   },
 ];
+
+/** schema.org FAQPage for the questions a page actually shows. */
+export function faqPageJsonLd(items: Question[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  };
+}

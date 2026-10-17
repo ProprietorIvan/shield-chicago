@@ -18,6 +18,7 @@ export async function generateMetadata({
   return {
     title: place.hub === "dispatch" ? "Center Dispatch" : `${place.name} water damage`,
     description: place.pitch,
+    alternates: { canonical: `/coverage/${place.slug}` },
   };
 }
 

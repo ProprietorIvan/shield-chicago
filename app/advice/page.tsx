@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/advice" },
   title: "Guides",
   description:
     "Chicago-specific notes on basement backups, two-flat bursts, and what to do before the restoration truck arrives.",

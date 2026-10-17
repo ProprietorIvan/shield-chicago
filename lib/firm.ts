@@ -13,5 +13,6 @@ export const FIRM = {
     "https://www.google.com/maps/search/?api=1&query=1200+W+Carroll+Ave,+Chicago,+IL+60607",
   hours: "Live dispatch, every hour of the year",
   response: "On-site target: under an hour inside the city",
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://flood-911.com",
+  // The bare domain 308s to www, so canonicals, sitemap, robots and JSON-LD use www.
+  siteUrl: "https://www.flood-911.com",
 } as const;

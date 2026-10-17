@@ -1,3 +1,4 @@
+import { FaqJsonLd } from "@/components/faq-json-ld";
 import { QUESTIONS } from "@/lib/questions";
 import { ArrowRight } from "lucide-react";
 
@@ -12,6 +13,7 @@ export function HomeFaq({
 
   return (
     <section className="section home-faq" id="faq">
+      <FaqJsonLd items={items} />
       <div className="home-faq-grid">
         <div className="home-faq-intro" data-reveal>
           <p className="eyebrow">FAQ</p>

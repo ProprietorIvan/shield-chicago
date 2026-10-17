@@ -1,8 +1,10 @@
+import { FaqJsonLd } from "@/components/faq-json-ld";
 import { SERVICE_PHOTO, ServicePageFrame } from "@/components/service-page-frame";
 import { QUESTIONS } from "@/lib/questions";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/questions" },
   title: "FAQ",
   description:
     "Straight answers about Shield Chicago response time, sewage backups, insurance files, and mold.",
@@ -23,6 +25,7 @@ export default function QuestionsPage() {
       showFaq={false}
     >
       <section className="py-20 bg-white">
+        <FaqJsonLd items={QUESTIONS} />
         <div className="max-w-7xl mx-auto px-4">
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold mb-4 text-ink">Professional Restoration Services</h2>

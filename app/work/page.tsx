@@ -3,6 +3,7 @@ import { ServicesIndex } from "@/components/services-index";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/work" },
   title: "Water damage restoration services",
   description:
     "Shield Chicago restoration services: pump-out, structural dry-out, basement flooding, sewage backups, burst pipes, ceiling leaks, commercial water damage, floors, walls, waterproofing, and mold.",

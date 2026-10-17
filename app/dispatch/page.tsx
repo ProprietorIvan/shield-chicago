@@ -8,6 +8,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/dispatch" },
   title: "Contact",
   description: "Call Shield Chicago at (464) 768-0164 or send an address for emergency water damage restoration.",
 };

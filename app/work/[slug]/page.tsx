@@ -15,7 +15,11 @@ export async function generateMetadata({
   const { slug } = await params;
   const trade = tradeBySlug(slug);
   if (!trade) return { title: "Trade" };
-  return { title: trade.name, description: trade.blurb };
+  return {
+    title: trade.name,
+    description: trade.blurb,
+    alternates: { canonical: `/work/${trade.slug}` },
+  };
 }
 
 export default async function TradePage({ params }: { params: Promise<{ slug: string }> }) {

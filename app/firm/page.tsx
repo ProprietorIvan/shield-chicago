@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/firm" },
   title: "About us",
   description:
     "Shield Chicago is a Chicago water damage restoration company — extraction, drying, and rebuilds for this city’s buildings.",

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { SERVICE_PHOTO, ServicePageFrame } from "@/components/service-page-frame";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/privacy" },
   title: 'Privacy Policy',
   description: 'Privacy policy for Shield Water Damage Restoration and Repairs (Felicita Group LLC): how we collect, use, and protect your information when you use flood-911.com and our Chicago water damage services.',
 };

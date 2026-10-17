@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/coverage" },
   title: "Coverage",
   description: "Shield Chicago Center Dispatch on Carroll Avenue, plus Loop, Lincoln Park, Wicker Park, and Hyde Park crews.",
 };

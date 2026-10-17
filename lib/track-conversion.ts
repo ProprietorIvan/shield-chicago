@@ -76,7 +76,7 @@ export function trackGoogleAdsConversion(sendTo: string | undefined, callback?: 
   }
 }
 
-/** Contact conversion: tel: clicks and phone-number copies, never form submits. */
+/** Contact conversion: tel: clicks only (google-ads-tracker), never form submits or number copies. */
 export function trackContactConversion(callback?: () => void) {
   trackGoogleAdsConversion(GOOGLE_ADS_CONTACT_SEND_TO, callback);
 }

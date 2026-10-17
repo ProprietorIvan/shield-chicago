@@ -12,6 +12,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/emergency" },
   title: "Emergency water damage",
   description:
     "24/7 Chicago water extraction and restoration. Call Shield Chicago at (464) 768-0164 — flood-911.com.",
