@@ -4,7 +4,7 @@
  */
 
 /** Off-screen trap input rendered by <HoneypotField />. People never fill it; form bots do. */
-export const HONEYPOT_FIELD = "company_website";
+export const HONEYPOT_FIELD = "bot_field";
 
 const URL_PATTERN = /(?:https?:\/\/|www\.)[^\s<>"']+/gi;
 const PHONE_PATTERN = /(?:\+?\d[\s().-]*){10,}/;
