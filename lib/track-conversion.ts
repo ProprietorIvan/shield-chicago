@@ -1,6 +1,7 @@
 import { track } from "@vercel/analytics";
 import { GOOGLE_ADS_CONTACT_SEND_TO, GOOGLE_ADS_LEAD_FORM_SEND_TO } from "@/lib/ads";
 import { FIRM } from "@/lib/firm";
+import { honeypotTripped } from "@/lib/submit-lead";
 
 declare global {
   interface Window {
@@ -75,11 +76,13 @@ export function trackGoogleAdsConversion(sendTo: string | undefined, callback?: 
   }
 }
 
+/** Contact conversion: tel: clicks and phone-number copies, never form submits. */
 export function trackContactConversion(callback?: () => void) {
   trackGoogleAdsConversion(GOOGLE_ADS_CONTACT_SEND_TO, callback);
 }
 
 /** Call only after /api/email confirms the lead was delivered. */
 export function trackLeadFormConversion() {
+  if (honeypotTripped()) return; // bot submission, silently dropped by /api/email
   trackGoogleAdsConversion(GOOGLE_ADS_LEAD_FORM_SEND_TO);
 }

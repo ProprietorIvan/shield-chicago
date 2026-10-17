@@ -1,12 +1,10 @@
 "use client";
 
 import { FormSuccess } from "@/components/form-success";
+import { HoneypotField } from "@/components/honeypot-field";
 import { FIRM } from "@/lib/firm";
-import {
-  trackContactConversion,
-  trackFormSubmit,
-  trackLeadFormConversion,
-} from "@/lib/track-conversion";
+import { submitLead } from "@/lib/submit-lead";
+import { trackFormSubmit, trackLeadFormConversion } from "@/lib/track-conversion";
 import Link from "next/link";
 import { ChangeEvent, FormEvent, useState } from "react";
 
@@ -51,6 +49,7 @@ export function JobTicket({
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const form = event.currentTarget;
     const submissionData = {
       ...formData,
       customerType,
@@ -61,16 +60,18 @@ export function JobTicket({
 
     setBusy(true);
     setError("");
+    let alreadySubmitting = false;
     try {
-      const response = await fetch("/api/email", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(submissionData),
-      });
+      // One submit, one lead: a second submit while this one is in flight resolves to null.
+      const response = await submitLead(form, submissionData);
+      if (!response) {
+        alreadySubmitting = true;
+        return;
+      }
 
       if (response.ok) {
         trackFormSubmit(landingPage);
-        trackContactConversion();
+        // Lead conversion only, after the API accepted it (Contact is for tel: clicks).
         trackLeadFormConversion();
         setSent(true);
         setFormData(emptyForm);
@@ -88,7 +89,7 @@ export function JobTicket({
       console.error("Error submitting form:", caught);
       setError(message);
     } finally {
-      setBusy(false);
+      if (!alreadySubmitting) setBusy(false);
     }
   }
 
@@ -241,6 +242,7 @@ export function JobTicket({
         </Link>
         . If water is still moving, call {FIRM.phoneDisplay}.
       </p>
+      <HoneypotField />
     </form>
   );
 }

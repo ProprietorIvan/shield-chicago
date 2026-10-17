@@ -1,5 +1,6 @@
 import Script from "next/script";
 import { AD_CLICK_COOKIE } from "@/lib/ad-click";
+import { LEAD_SOURCE_COOKIE } from "@/lib/lead-source";
 import { GOOGLE_ADS_ID, GOOGLE_ADS_WEBSITE_CALL_SEND_TO } from "@/lib/ads";
 import { FIRM } from "@/lib/firm";
 
@@ -32,6 +33,29 @@ export function GoogleAdsTag() {
               ids.ts = Date.now();
               ids.lp = window.location.pathname.slice(0, 120);
               document.cookie = '${AD_CLICK_COOKIE}=' + encodeURIComponent(JSON.stringify(ids)) +
+                '; Max-Age=7776000; Path=/; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
+            } catch (e) {}
+          })();
+
+          // Referrer + utm_* of the landing, for the office email's paid/organic line.
+          // Written on the first landing; later landings replace it only when they carry
+          // utm tags or an external referrer, so internal and direct visits keep the source.
+          (function () {
+            try {
+              var params = new URLSearchParams(window.location.search);
+              var src = {};
+              ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (key) {
+                var value = params.get(key);
+                if (value) src[key] = value.slice(0, 100);
+              });
+              var ref = document.referrer || '';
+              var external = ref && ref.indexOf(location.protocol + '//' + location.host) !== 0;
+              var seen = document.cookie.indexOf('${LEAD_SOURCE_COOKIE}=') !== -1;
+              if (seen && !external && !src.utm_source && !src.utm_medium && !src.utm_campaign) return;
+              if (external) src.ref = ref.slice(0, 200);
+              src.ts = Date.now();
+              src.lp = window.location.pathname.slice(0, 120);
+              document.cookie = '${LEAD_SOURCE_COOKIE}=' + encodeURIComponent(JSON.stringify(src)) +
                 '; Max-Age=7776000; Path=/; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
             } catch (e) {}
           })();

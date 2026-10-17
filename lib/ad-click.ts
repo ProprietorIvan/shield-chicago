@@ -8,7 +8,7 @@ export type AdClick = {
   landingPage?: string;
 };
 
-function readCookies(header: string | null): Record<string, string> {
+export function readCookies(header: string | null): Record<string, string> {
   const cookies: Record<string, string> = {};
   for (const part of (header || "").split(";")) {
     const index = part.indexOf("=");
@@ -67,15 +67,4 @@ export function readAdClick(request: Request): AdClick | null {
   }
 
   return null;
-}
-
-/** One-line attribution note appended to internal lead emails. */
-export function adClickFooter(adClick: AdClick | null): string {
-  const label = adClick?.gclid
-    ? `Google Ads click (gclid ${adClick.gclid.slice(0, 12)}…)`
-    : adClick
-      ? "Google Ads click (iOS/app)"
-      : "No ad click recorded";
-  const landed = adClick?.landingPage ? ` · landed on ${adClick.landingPage}` : "";
-  return `<p style="font:12px Arial,sans-serif;color:#888;margin-top:16px">Attribution: ${label}${landed}</p>`;
 }

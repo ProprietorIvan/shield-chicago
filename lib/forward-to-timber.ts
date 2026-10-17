@@ -1,7 +1,11 @@
 import type { AdClick } from "@/lib/ad-click";
 import { TRADES } from "@/lib/trades";
 
-/** Server-side only. Forwards lead to Timber webhook. */
+/**
+ * Server-side only. Forwards one lead to the Timber webhook, exactly once (no
+ * retries: a retry after a slow-but-successful call would create a duplicate).
+ * Resolves true when Timber accepted it; never throws.
+ */
 export async function forwardToTimber(payload: {
   name: string;
   email: string;
@@ -13,7 +17,7 @@ export async function forwardToTimber(payload: {
   formPage: string;
   leadSource: string;
   adClick?: AdClick | null;
-}) {
+}): Promise<boolean> {
   try {
     const body = {
       name: payload.name,
@@ -36,14 +40,20 @@ export async function forwardToTimber(payload: {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),
+        signal: AbortSignal.timeout(8000),
       },
     );
     const data = await res.json().catch(() => ({}));
-    if (data.success) console.log("Lead sent to Timber:", data.leadId);
-    else console.warn("Timber:", data.error || res.status);
+    if (res.ok && data.success !== false) {
+      console.log("Lead sent to Timber:", data.leadId);
+      return true;
+    }
+    console.warn("Timber:", data.error || res.status);
+    return false;
   } catch (error) {
     const message = error instanceof Error ? error.message : "unknown error";
-    console.warn("Timber forward failed (non-blocking):", message);
+    console.warn("Timber forward failed:", message);
+    return false;
   }
 }
 

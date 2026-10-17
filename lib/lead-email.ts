@@ -169,7 +169,8 @@ function serviceCopy(landingPage?: string): ServiceCopy {
   };
 }
 
-export function generateLeadEmail(fields: LeadFields) {
+/** Office notification. `sourceBannerHtml` (paid vs organic) renders at the very top. */
+export function generateLeadEmail(fields: LeadFields, sourceBannerHtml = "") {
   const name = escapeHtml(fields.name);
   const email = escapeHtml(fields.email);
   const phone = escapeHtml(fields.phone);
@@ -238,6 +239,7 @@ export function generateLeadEmail(fields: LeadFields) {
       </head>
       <body>
         <div class="email-wrapper">
+          ${sourceBannerHtml}
           <div class="header">
             <div style="font-size: 32px; font-weight: 500;">New Opportunity</div>
             <div style="font-size: 18px; margin-top: 12px; opacity: 0.8;">${copy.headerMessage}</div>
