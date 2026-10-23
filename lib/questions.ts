@@ -30,8 +30,37 @@ export const QUESTIONS: Question[] = [
     a: "Yes. Shield Chicago dispatches from Center Dispatch on Carroll Avenue — Chicago crews and trucks that work this city’s bungalows, two-flats, and high-rises, and its combined sewers, every day.",
   },
   {
-    q: "Do you mold-treat as part of a water job?",
-    a: "If the loss sat long enough to colonize, we address it as part of the dry-out and rebuild. Cosmetic fogging over wet board is not a service we sell.",
+    q: "Can you stop my basement flooding again?",
+    a: "Usually, yes. Once the basement is dry we find out why it took water: the sewer coming up the floor drain, groundwater at the wall, a crack or a failed sump pump. Then we quote the fix, from a backwater valve or overhead sewer to drain tile and a battery backup pump.",
+  },
+];
+
+
+/** FAQ for the basement protection pages. */
+export const PROTECTION_QUESTIONS: Question[] = [
+  {
+    q: "Why does my Chicago basement keep flooding?",
+    a: "Usually one of three things: the combined sewer surcharges and comes up the floor drain, groundwater pushes in at the wall-floor joint or through cracks, or the sump pump fails in a storm. Each has a different fix, so we inspect before we quote.",
+  },
+  {
+    q: "Overhead sewer or backwater valve?",
+    a: "A backwater valve is the smaller job and suits many houses. An overhead sewer is the full fix when the basement has drains, a bathroom or laundry below the street sewer. The camera inspection tells us which you need.",
+  },
+  {
+    q: "Does my village give a rebate?",
+    a: "Several suburbs refund part of the cost. Glenview and Mount Prospect refund half of an overhead sewer, up to $7,500. Ask us and we will check your village's program before you commit.",
+  },
+  {
+    q: "Who does the work?",
+    a: "Licensed crews for each trade: waterproofing, plumbing, foundation and radon. Shield runs the job from inspection to warranty, so you have one contact and one warranty.",
+  },
+  {
+    q: "Is radon a problem in Illinois?",
+    a: "Radon is common in Illinois homes and you cannot see or smell it. A short test tells you. If it is high, a sub-slab system brings it down, and a retest proves it worked.",
+  },
+  {
+    q: "My basement is wet right now. Can you help?",
+    a: "Yes. Shield is a 24/7 water damage company first. We pump out and dry the basement now, then fix why it flooded.",
   },
 ];
 

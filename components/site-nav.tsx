@@ -15,6 +15,7 @@ export function SiteNav() {
   const navLinks = isHomepage
     ? [
         { text: "Services", url: "/work" },
+        { text: "Basement protection", url: "/basement-protection" },
         { text: "Guides", url: "/advice" },
         { text: "FAQ", url: "/questions" },
         { text: "Contact", url: "/dispatch" },
@@ -22,6 +23,7 @@ export function SiteNav() {
     : [
         { text: "Home", url: "/" },
         { text: "Services", url: "/work" },
+        { text: "Basement protection", url: "/basement-protection" },
         { text: "Guides", url: "/advice" },
         { text: "FAQ", url: "/questions" },
         { text: "Contact", url: "/dispatch" },

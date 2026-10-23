@@ -81,22 +81,58 @@ const TRADE_COPY: Record<string, ServiceCopy> = {
       <p>This customer asked for kitchen or bathroom restoration after a water loss.</p>
     `,
   },
-  "keep-dry": {
-    headerMessage: "Someone needs waterproofing",
+  waterproofing: {
+    headerMessage: "Someone wants basement waterproofing",
     sectionTitle: "Waterproofing Request",
-    sourceName: "Keep-it-dry page",
+    sourceName: "Basement waterproofing page",
     additionalContent: `
       <h3>Waterproofing details</h3>
-      <p>This customer asked about keeping water out after a Chicago loss.</p>
+      <p>Book an inspection: walls, floor joint, sump and grading. Quote drain tile, sump/backup pump and membrane.</p>
     `,
   },
-  mold: {
-    headerMessage: "Someone needs mold remediation",
-    sectionTitle: "Mold Remediation Request",
-    sourceName: "Mold landing page",
+  "flood-control": {
+    headerMessage: "Someone wants sewer backup prevention",
+    sectionTitle: "Overhead Sewer / Backwater Valve Request",
+    sourceName: "Overhead sewers and backwater valves page",
     additionalContent: `
-      <h3>Mold details</h3>
-      <p>This may be urgent. Confirm the water is gone before close-up.</p>
+      <h3>Flood control details</h3>
+      <p>Camera the main line first. Ask which village they are in (rebates in Glenview, Mount Prospect and others).</p>
+    `,
+  },
+  "foundation-repair": {
+    headerMessage: "Someone needs foundation repair",
+    sectionTitle: "Foundation Crack / Wall Request",
+    sourceName: "Foundation repair page",
+    additionalContent: `
+      <h3>Foundation details</h3>
+      <p>Ask whether the crack leaks, and whether any wall is bowing.</p>
+    `,
+  },
+  "radon-mitigation": {
+    headerMessage: "Someone wants radon testing or mitigation",
+    sectionTitle: "Radon Request",
+    sourceName: "Radon mitigation page",
+    additionalContent: `
+      <h3>Radon details</h3>
+      <p>Ask whether they already have a test result, and whether this is for a home sale.</p>
+    `,
+  },
+  "sewer-lining": {
+    headerMessage: "Someone wants a sewer camera or lining",
+    sectionTitle: "Sewer Camera / Lining Request",
+    sourceName: "Sewer camera and trenchless lining page",
+    additionalContent: `
+      <h3>Sewer line details</h3>
+      <p>Camera the line first. Ask about recent backups and trees near the line.</p>
+    `,
+  },
+  "basement-protection": {
+    headerMessage: "Someone wants to stop their basement flooding",
+    sectionTitle: "Basement Protection Request",
+    sourceName: "Basement protection landing page",
+    additionalContent: `
+      <h3>Basement protection details</h3>
+      <p>Book an inspection to find the cause: sewer backup, groundwater, a crack or a failed sump.</p>
     `,
   },
   emergency: {
@@ -128,10 +164,18 @@ export function emailSubject(landingPage?: string) {
       return "Somebody is looking for a drywall quote";
     case "wet-rooms":
       return "Somebody is looking for a kitchen or bath restoration quote";
-    case "keep-dry":
-      return "Somebody is looking for waterproofing services";
-    case "mold":
-      return "Somebody is looking for mold remediation services";
+    case "waterproofing":
+      return "Somebody is looking for basement waterproofing";
+    case "flood-control":
+      return "Somebody is looking for an overhead sewer or backwater valve";
+    case "foundation-repair":
+      return "Somebody is looking for foundation crack repair";
+    case "radon-mitigation":
+      return "Somebody is looking for radon testing or mitigation";
+    case "sewer-lining":
+      return "Somebody is looking for a sewer camera or lining";
+    case "basement-protection":
+      return "Somebody wants to stop their basement flooding";
     case "emergency":
       return "Somebody is looking for flood repair services";
     case "dispatch":

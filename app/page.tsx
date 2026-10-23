@@ -8,7 +8,7 @@ import { StepsSection } from "@/components/steps-section";
 import { Testimonials } from "@/components/testimonials";
 import { FIRM } from "@/lib/firm";
 import { PLACES } from "@/lib/territory";
-import { TRADES } from "@/lib/trades";
+import { PROTECTION_TRADES, TRADES } from "@/lib/trades";
 import { ArrowRight, Award, Clock, Mail, Phone, Shield } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -87,6 +87,43 @@ export default function FrontPage() {
           </div>
           <div className="service-grid service-grid-six" data-reveal-stagger>
             {HOME_TRADES.map((trade) => (
+              <Link
+                key={trade.slug}
+                className="service-tile service-tile-photo"
+                href={`/work/${trade.slug}`}
+              >
+                <Image
+                  src={trade.image}
+                  alt={trade.alt}
+                  fill
+                  sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 420px"
+                  quality={75}
+                  className="object-cover"
+                />
+                <div className="service-tile-photo-copy">
+                  <p>{trade.numeral}</p>
+                  <h3>{trade.name}</h3>
+                  <span>{trade.blurb}</span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        <section className="services section" id="basement-protection">
+          <div className="section-heading" data-reveal>
+            <p className="eyebrow">Basement protection</p>
+            <h2>Then we stop the next one.</h2>
+            <p className="home-lede" style={{ marginLeft: 0 }}>
+              Once it is dry, we find out why it flooded and fix the cause: overhead sewers,
+              backwater valves, drain tile, foundation cracks and radon.{" "}
+              <Link className="text-link" href="/basement-protection">
+                How it works <span aria-hidden="true">→</span>
+              </Link>
+            </p>
+          </div>
+          <div className="service-grid service-grid-five" data-reveal-stagger>
+            {PROTECTION_TRADES.map((trade) => (
               <Link
                 key={trade.slug}
                 className="service-tile service-tile-photo"

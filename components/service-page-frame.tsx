@@ -1,9 +1,12 @@
+import { BeforeAfterSection } from "@/components/before-after";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { CallChrome } from "@/components/call-chrome";
 import { HomeFaq } from "@/components/home-faq";
 import { JobTicket } from "@/components/job-ticket";
 import { Testimonials } from "@/components/testimonials";
+import type { BeforeAfterPair } from "@/lib/before-after";
 import { FIRM } from "@/lib/firm";
+import type { Question } from "@/lib/questions";
 import { ArrowRight, Phone } from "lucide-react";
 import Image from "next/image";
 import type { ReactNode } from "react";
@@ -14,12 +17,19 @@ export const SERVICE_PHOTO = {
   floors: "/photos/homepage/floor-and-carpet-restoration-after-water-damage.jpg",
   walls: "/photos/homepage/drywall-and-paint-repair-after-water-damage.jpg",
   kitchen: "/photos/homepage/kitchen-water-damage-repair-nyc.jpg",
-  mold: "/photos/homepage/mold-remediation-after-water-damage.jpg",
   loft: "/photos/homepage/emergency-water-extraction-nyc-loft.jpg",
   dehu: "/photos/homepage/commercial-dehumidifiers-water-damage-drying.jpg",
 } as const;
 
 export type Crumb = { label: string; url: string };
+
+export type BeforeAfterBlock = {
+  pairs: BeforeAfterPair[];
+  /** Pair shown first (the lander's own service). */
+  firstId?: string;
+  heading?: string;
+  sub?: string;
+};
 
 export function ServicePageFrame({
   breadcrumbs,
@@ -38,6 +48,10 @@ export function ServicePageFrame({
   showFaq = true,
   ctaTitle = "Expert Water Damage Restoration Services",
   ctaCopy = "Professional restoration with guaranteed results",
+  submitLabel,
+  beforeAfter,
+  faqItems,
+  faqSubtitle,
 }: {
   breadcrumbs: Crumb[];
   pill: string;
@@ -55,6 +69,11 @@ export function ServicePageFrame({
   showFaq?: boolean;
   ctaTitle?: string;
   ctaCopy?: string;
+  submitLabel?: string;
+  /** "See the difference" slider right after the hero; landers only. */
+  beforeAfter?: BeforeAfterBlock;
+  faqItems?: Question[];
+  faqSubtitle?: string;
 }) {
   return (
     <div className="page-shell">
@@ -92,6 +111,8 @@ export function ServicePageFrame({
         </div>
       </section>
 
+      {beforeAfter ? <BeforeAfterSection {...beforeAfter} /> : null}
+
       {children}
 
       {showForm ? (
@@ -102,14 +123,14 @@ export function ServicePageFrame({
               <p className="text-lg text-ink-soft">{formSubtitle}</p>
             </div>
             <div className="bg-white rounded-2xl shadow-lg p-8">
-              <JobTicket landingPage={landingPage} variant="service" />
+              <JobTicket landingPage={landingPage} variant="service" submitLabel={submitLabel} />
             </div>
           </div>
         </section>
       ) : null}
 
       <Testimonials />
-      {showFaq ? <HomeFaq /> : null}
+      {showFaq ? <HomeFaq items={faqItems} subtitle={faqSubtitle} /> : null}
 
       <section className="py-16 bg-[var(--accent)]">
         <div className="max-w-4xl mx-auto text-center px-4">

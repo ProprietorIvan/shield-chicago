@@ -1,4 +1,5 @@
 import { SERVICE_PHOTO, ServicePageFrame } from "@/components/service-page-frame";
+import { RESTORATION_PAIRS } from "@/lib/before-after";
 import { FIRM } from "@/lib/firm";
 import {
   Building,
@@ -67,6 +68,7 @@ export default function EmergencyLander() {
       image={SERVICE_PHOTO.extraction}
       imageAlt="Emergency water extraction on a Chicago property"
       landingPage="emergency"
+      beforeAfter={{ pairs: RESTORATION_PAIRS, firstId: "basement-flood" }}
     >
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4">

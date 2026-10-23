@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/questions" },
   title: "FAQ",
   description:
-    "Straight answers about Shield Chicago response time, sewage backups, insurance files, and mold.",
+    "Straight answers about Shield Chicago response time, sewage backups, insurance files, and keeping the basement dry.",
 };
 
 export default function QuestionsPage() {

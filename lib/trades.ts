@@ -1,5 +1,7 @@
 export type Trade = {
   slug: string;
+  /** restoration = emergency water damage; protection = fixes that stop the next flood. */
+  family: "restoration" | "protection";
   numeral: string;
   name: string;
   blurb: string;
@@ -20,6 +22,7 @@ export type Trade = {
 export const TRADES: Trade[] = [
   {
     slug: "pump-out",
+    family: "restoration",
     numeral: "01",
     name: "Standing-water pump-out",
     blurb:
@@ -49,6 +52,7 @@ export const TRADES: Trade[] = [
   },
   {
     slug: "dry-out",
+    family: "restoration",
     numeral: "02",
     name: "Structural dry-out",
     blurb:
@@ -78,6 +82,7 @@ export const TRADES: Trade[] = [
   },
   {
     slug: "floors",
+    family: "restoration",
     numeral: "03",
     name: "Floors, carpet, and subfloor",
     blurb:
@@ -145,6 +150,7 @@ export const TRADES: Trade[] = [
   },
   {
     slug: "walls",
+    family: "restoration",
     numeral: "04",
     name: "Walls, plaster, and paint",
     blurb:
@@ -212,6 +218,7 @@ export const TRADES: Trade[] = [
   },
   {
     slug: "wet-rooms",
+    family: "restoration",
     numeral: "05",
     name: "Kitchens and baths",
     blurb:
@@ -278,142 +285,9 @@ export const TRADES: Trade[] = [
     ],
   },
   {
-    slug: "keep-dry",
-    numeral: "06",
-    name: "Keep-it-dry work",
-    blurb:
-      "After the loss: interior drains, membranes, and detailing so the next storm is a headache, not another demolition.",
-    promise:
-      "We do not sell a ‘coating’ as a basement system. We tell you what will actually keep Chicago groundwater and sewer surcharge out.",
-    steps: [
-      "Diagnose whether this was sewer, storm, or a plumbing break",
-      "Detail the interior where it failed",
-      "Recommend drainage or valves that match the building",
-      "Document the repair for the next insurance conversation",
-    ],
-    image: "/photos/homepage/commercial-dehumidifiers-water-damage-drying.jpg",
-    alt: "Waterproofing and drying equipment after a water loss",
-    pill: "Professional Waterproofing Services",
-    heroLead: "Keep water",
-    heroAccent: "out for good.",
-    cta: "Get Waterproofing Help",
-    whyTitle: "Stop the next Chicago backup",
-    whyImage: "/photos/homepage/shield-emergency-water-damage-extraction.jpg",
-    whyPoints: [
-      "Diagnose sewer, storm, or plumbing",
-      "Interior detailing where it failed",
-      "Drainage and valves that match the building",
-      "Documented for the next insurance conversation",
-    ],
-    offerings: [
-      {
-        title: "Basement Waterproofing",
-        points: [
-          "Interior drain and sump solutions",
-          "Wall crack and joint sealing",
-          "Vapor barrier installation",
-          "Dehumidifier integration",
-        ],
-      },
-      {
-        title: "Foundation & Exterior",
-        points: [
-          "Exterior membrane systems",
-          "Grade and drainage corrections",
-          "Window well and entry sealing",
-          "French drain installation",
-        ],
-      },
-      {
-        title: "Interior Moisture Barriers",
-        points: [
-          "Slab and crawl-space barriers",
-          "Finished-basement detailing",
-          "Sewer-backup valves",
-          "Post-flood prevention upgrades",
-        ],
-      },
-      {
-        title: "After the Loss",
-        points: [
-          "Source diagnosis — sewer, storm, or plumbing",
-          "Work sequenced after the structure is dry",
-          "Documented for insurance",
-          "No coating sold as a basement system",
-        ],
-      },
-    ],
-  },
-  {
-    slug: "mold",
-    numeral: "07",
-    name: "Mold after a water loss",
-    blurb:
-      "When a Chicago basement sat wet, we do not fog and leave. We dry the source, cut what colonized, and close only on a clean reading.",
-    promise:
-      "Mold work is part of the water file, not a separate scare product. If the board is still wet, we do not paint over it.",
-    steps: [
-      "Confirm the water is actually gone",
-      "Remove colonized material to a clean line",
-      "Clean cavities that can be saved",
-      "Close the wall after the meter agrees",
-    ],
-    image: "/photos/homepage/mold-remediation-after-water-damage.jpg",
-    alt: "Mold remediation after a water loss",
-    pill: "Professional Mold Remediation Specialists",
-    heroLead: "Professional",
-    heroAccent: "Mold Remediation",
-    cta: "Get Expert Help Now",
-    whyTitle: "Source first. Then the colony.",
-    whyImage: "/photos/homepage/structural-drying-air-movers-water-damage.jpg",
-    whyPoints: [
-      "Confirm the water is actually gone",
-      "Remove colonized material to a clean line",
-      "Clean cavities that can be saved",
-      "Close the wall after the meter agrees",
-    ],
-    offerings: [
-      {
-        title: "Inspection & Testing",
-        points: [
-          "Advanced moisture detection",
-          "Air quality testing",
-          "Hidden mold detection",
-          "Source confirmation before any fogging",
-        ],
-      },
-      {
-        title: "Mold Removal",
-        points: [
-          "HEPA air filtration",
-          "Contamination containment",
-          "Colonized material cut to a clean line",
-          "Surface treatment",
-        ],
-      },
-      {
-        title: "Restoration",
-        points: [
-          "Structural repair",
-          "Material replacement",
-          "Dehumidification",
-          "Close only after the meter agrees",
-        ],
-      },
-      {
-        title: "Prevention",
-        points: [
-          "Fix the water first",
-          "Cavity cleaning that can be saved",
-          "Moisture barriers where they belong",
-          "Part of the water file — not a scare product",
-        ],
-      },
-    ],
-  },
-  {
     slug: "sewage-backup",
-    numeral: "08",
+    family: "restoration",
+    numeral: "06",
     name: "Sewage backup cleanup",
     blurb:
       "Floor drains, toilets, and main-line backups in Chicago basements. Contaminated water out, affected materials removed, every surface sanitized.",
@@ -480,7 +354,8 @@ export const TRADES: Trade[] = [
   },
   {
     slug: "burst-pipe",
-    numeral: "09",
+    family: "restoration",
+    numeral: "07",
     name: "Burst pipe water damage",
     blurb:
       "Frozen pipes, failed supply lines, water heaters, and washer hoses. We stop the spread, find where the water went, and dry it before it turns into mold.",
@@ -547,7 +422,8 @@ export const TRADES: Trade[] = [
   },
   {
     slug: "basement-flooding",
-    numeral: "10",
+    family: "restoration",
+    numeral: "08",
     name: "Basement flooding",
     blurb:
       "Cloudbursts, failed sump pumps, and seepage through old foundations. Chicago basements are our most common call, finished or not.",
@@ -614,7 +490,8 @@ export const TRADES: Trade[] = [
   },
   {
     slug: "ceiling-leak",
-    numeral: "11",
+    family: "restoration",
+    numeral: "09",
     name: "Ceiling leaks and water stains",
     blurb:
       "Water through the ceiling from the unit above, a bathroom, or the roof. We protect the room, find the source, and dry the ceiling before it sags.",
@@ -681,7 +558,8 @@ export const TRADES: Trade[] = [
   },
   {
     slug: "commercial",
-    numeral: "12",
+    family: "restoration",
+    numeral: "10",
     name: "Commercial water damage",
     blurb:
       "Offices, restaurants, retail, and multi-unit buildings. We work around your hours and give property managers one point of contact.",
@@ -746,7 +624,350 @@ export const TRADES: Trade[] = [
       },
     ],
   },
+  {
+    slug: "waterproofing",
+    family: "protection",
+    numeral: "11",
+    name: "Basement waterproofing",
+    blurb:
+      "Interior drain tile, sump and battery-backup pumps, and wall membranes for Chicago basements that take water every heavy rain.",
+    promise:
+      "We find where the water gets in first, then size the drain tile, pump and membrane to your basement, not to a package price.",
+    steps: [
+      "Inspect walls, the floor joint, grading and the sump with moisture readings",
+      "Written plan and quote before any work starts",
+      "Licensed crew installs drain tile, sump, backup pump and membrane",
+      "Test the system with water and hand you the warranty",
+    ],
+    image: "/images/before-after/waterproofing-after.jpg",
+    alt: "Waterproofed Chicago basement with interior drain tile and a sealed sump",
+    pill: "Chicago Basement Waterproofing",
+    heroLead: "Basement",
+    heroAccent: "Waterproofing",
+    cta: "Book a Basement Inspection",
+    whyTitle: "Fixed at the cause, not painted over",
+    whyImage: "/images/before-after/flood-control-after.jpg",
+    whyPoints: [
+      "Drain tile and sump sized to the basement",
+      "Battery backup for when the power goes out in a storm",
+      "Membrane where the wall wicks, not a coating everywhere",
+      "Written warranty on the installed system",
+    ],
+    offerings: [
+      {
+        title: "Interior Drain Tile",
+        points: [
+          "Perforated pipe along the footing",
+          "Channel cut and re-poured flush",
+          "Routed to a sealed sump basin",
+          "Cleanout ports for future service",
+        ],
+      },
+      {
+        title: "Sump & Backup Pumps",
+        points: [
+          "Primary pump replaced or upsized",
+          "Battery backup pump with alarm",
+          "Check valve and discharge line",
+          "Sealed, radon-ready sump lid",
+        ],
+      },
+      {
+        title: "Walls & Window Wells",
+        points: [
+          "Dimple membrane on wicking walls",
+          "Crack sealing where water weeps",
+          "Window well drains and covers",
+          "Downspout and grading advice",
+        ],
+      },
+      {
+        title: "After a Flood",
+        points: [
+          "Installed once the basement is dry",
+          "Same file as your cleanup job",
+          "Photos and plan for your records",
+          "Yearly pump test available",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "flood-control",
+    family: "protection",
+    numeral: "12",
+    name: "Overhead sewers and backwater valves",
+    blurb:
+      "Stop the city sewer coming up your floor drain. Backwater valves and full overhead sewer conversions for bungalows, two-flats and houses.",
+    promise:
+      "In a combined-sewer city the floor drain is the weak point. An overhead sewer lifts your basement drains above the street sewer, so a storm surcharge has nowhere to go.",
+    steps: [
+      "Camera the main sewer line and map every basement drain",
+      "Recommend a backwater valve or a full overhead conversion",
+      "Licensed plumbing crew installs it under permit",
+      "Flood test, permit sign-off and a yearly valve check",
+    ],
+    image: "/images/before-after/flood-control-after.jpg",
+    alt: "Overhead sewer conversion in a Chicago basement with a sealed ejector pit",
+    pill: "Sewer Backup Prevention",
+    heroLead: "Overhead Sewers &",
+    heroAccent: "Backwater Valves",
+    cta: "Book a Sewer Inspection",
+    whyTitle: "The fix for Chicago sewer backups",
+    whyImage: "/images/before-after/waterproofing-after.jpg",
+    whyPoints: [
+      "Built for combined-sewer surcharge",
+      "Ejector pit and pump sized to the house",
+      "Permitted, licensed plumbing work",
+      "Some suburbs refund up to $7,500",
+    ],
+    offerings: [
+      {
+        title: "Overhead Sewer Conversion",
+        points: [
+          "Basement drains re-routed overhead",
+          "Sealed ejector pit and pump",
+          "Floor drain standpipe",
+          "Permit and city inspection",
+        ],
+      },
+      {
+        title: "Backwater Valves",
+        points: [
+          "Installed on the main line",
+          "Access cover for clean-outs",
+          "Right fit where an overhead isn't needed",
+          "Yearly valve check",
+        ],
+      },
+      {
+        title: "Sewer Camera Inspection",
+        points: [
+          "Recorded video of the main line",
+          "Roots, cracks and sags found",
+          "Clear written findings",
+          "Done before we quote",
+        ],
+      },
+      {
+        title: "Rebates & Records",
+        points: [
+          "Glenview and Mount Prospect refund half, up to $7,500",
+          "Ask us about your village's program",
+          "Photos and invoices for your files",
+          "Pairs with sewer backup cleanup",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "foundation-repair",
+    family: "protection",
+    numeral: "13",
+    name: "Foundation crack and wall repair",
+    blurb:
+      "Leaking cracks injected and sealed, bowing walls braced with carbon fiber or steel, so the foundation stops letting water in.",
+    promise:
+      "Most leaking cracks in poured walls are a one-day injection. Bowing or settling walls need bracing, and we tell you which you have before you pay for either.",
+    steps: [
+      "Measure and photograph every crack and any bowing",
+      "Inject leaking cracks with polyurethane or epoxy",
+      "Brace bowing walls with carbon fiber straps or steel",
+      "Written warranty on the sealed cracks",
+    ],
+    image: "/images/before-after/foundation-repair-after.jpg",
+    alt: "Foundation crack sealed and braced with carbon fiber straps",
+    pill: "Foundation Repair",
+    heroLead: "Foundation",
+    heroAccent: "Crack & Wall Repair",
+    cta: "Book a Foundation Inspection",
+    whyTitle: "Sealed from the inside, braced where it moves",
+    whyImage: "/images/before-after/waterproofing-after.jpg",
+    whyPoints: [
+      "Crack injection on poured concrete walls",
+      "Carbon fiber and steel wall bracing",
+      "An honest call on what is only cosmetic",
+      "Written warranty on sealed cracks",
+    ],
+    offerings: [
+      {
+        title: "Crack Injection",
+        points: [
+          "Polyurethane for leaking cracks",
+          "Epoxy where strength matters",
+          "Ports ground flush after curing",
+          "Usually done in a day",
+        ],
+      },
+      {
+        title: "Wall Bracing",
+        points: [
+          "Carbon fiber straps",
+          "Steel beams for heavier bowing",
+          "Measured before and after",
+          "No exterior digging",
+        ],
+      },
+      {
+        title: "Block & Brick Foundations",
+        points: [
+          "Mortar joints repointed",
+          "Seepage sealed",
+          "Interior drainage where needed",
+          "Common in older two-flats",
+        ],
+      },
+      {
+        title: "Settling",
+        points: [
+          "Settling corners assessed",
+          "Structural engineer when it is needed",
+          "Clear scope before any work",
+          "Planned with waterproofing",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "radon-mitigation",
+    family: "protection",
+    numeral: "14",
+    name: "Radon testing and mitigation",
+    blurb:
+      "Radon is common in Illinois basements and you cannot see or smell it. We test, install a sub-slab system, then test again.",
+    promise:
+      "A licensed mitigator tests first, then seals the sump and slab cracks and installs a vent pipe, fan and gauge you can read. A retest proves the level came down.",
+    steps: [
+      "Radon test in the lowest lived-in level",
+      "Seal the sump, slab cracks and joints",
+      "Install the vent pipe and fan with a U-tube gauge",
+      "Retest after install to confirm the level dropped",
+    ],
+    image: "/images/before-after/radon-mitigation-after.jpg",
+    alt: "Radon mitigation system with a sealed sump and vent pipe in a basement",
+    pill: "Radon Mitigation",
+    heroLead: "Radon",
+    heroAccent: "Testing & Mitigation",
+    cta: "Book a Radon Test",
+    whyTitle: "Tested, fixed, then tested again",
+    whyImage: "/images/before-after/waterproofing-after.jpg",
+    whyPoints: [
+      "Illinois-licensed radon mitigation",
+      "Sealed sump lid that still works with your pump",
+      "Quiet fan and a gauge you can read",
+      "Retest after every install",
+    ],
+    offerings: [
+      {
+        title: "Testing",
+        points: [
+          "Short-term radon test",
+          "Placed in the lowest lived-in level",
+          "Results explained plainly",
+          "Retest after mitigation",
+        ],
+      },
+      {
+        title: "Sub-Slab System",
+        points: [
+          "Vent pipe from below the slab",
+          "Inline fan, routed out of sight",
+          "U-tube gauge on the pipe",
+          "Discharge above the roofline",
+        ],
+      },
+      {
+        title: "Sealing",
+        points: [
+          "Airtight sump lid",
+          "Slab cracks and joints sealed",
+          "Floor drain seals",
+          "Works with new waterproofing",
+        ],
+      },
+      {
+        title: "Selling or Buying",
+        points: [
+          "Tests for real estate deals",
+          "Quick install before closing",
+          "Documentation for the buyer",
+          "Yearly check available",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "sewer-lining",
+    family: "protection",
+    numeral: "15",
+    name: "Sewer camera and trenchless lining",
+    blurb:
+      "Camera the main line, then reline cracked or root-filled clay pipe from the inside, without digging up the yard.",
+    promise:
+      "Old Chicago clay sewers crack and fill with roots. A cured-in-place liner turns the old pipe into a new one with little or no digging.",
+    steps: [
+      "Camera the line and record the video",
+      "Clear roots and debris",
+      "Install a cured-in-place liner from the cleanout",
+      "Camera it again so you see the finished pipe",
+    ],
+    image: "/images/before-after/sewer-lining-after.jpg",
+    alt: "Inside of a sewer line after trenchless lining",
+    pill: "Trenchless Sewer Repair",
+    heroLead: "Sewer Camera &",
+    heroAccent: "Trenchless Lining",
+    cta: "Book a Sewer Camera Inspection",
+    whyTitle: "A new pipe inside the old one",
+    whyImage: "/images/before-after/flood-control-after.jpg",
+    whyPoints: [
+      "Recorded camera inspection first",
+      "Roots cleared before lining",
+      "Little or no digging",
+      "Before and after video for your records",
+    ],
+    offerings: [
+      {
+        title: "Camera Inspection",
+        points: [
+          "Video of the full main line",
+          "Cracks, offsets and roots located",
+          "Depth and distance marked",
+          "Findings in writing",
+        ],
+      },
+      {
+        title: "Root & Debris Clearing",
+        points: [
+          "Roots cut back to the wall",
+          "Scale and grease cleared",
+          "Line flushed before lining",
+          "Camera check after clearing",
+        ],
+      },
+      {
+        title: "Trenchless Lining",
+        points: [
+          "Cured-in-place liner",
+          "Seals cracks and joints",
+          "Keeps the yard and driveway",
+          "Final camera video",
+        ],
+      },
+      {
+        title: "Backup Prevention",
+        points: [
+          "Pairs with a backwater valve",
+          "Or a full overhead sewer",
+          "One plan for the whole house",
+          "Cleanup if it already backed up",
+        ],
+      },
+    ],
+  },
 ];
+
+export const RESTORATION_TRADES = TRADES.filter((trade) => trade.family === "restoration");
+export const PROTECTION_TRADES = TRADES.filter((trade) => trade.family === "protection");
 
 export function tradeBySlug(slug: string) {
   return TRADES.find((trade) => trade.slug === slug);

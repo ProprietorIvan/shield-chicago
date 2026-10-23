@@ -1,4 +1,5 @@
 import { SERVICE_PHOTO, ServicePageFrame } from "@/components/service-page-frame";
+import { RESTORATION_PAIRS } from "@/lib/before-after";
 import type { Place } from "@/lib/territory";
 import {
   Building,
@@ -59,6 +60,7 @@ export function PlaceLander({ place }: { place: Place }) {
       image={SERVICE_PHOTO.extraction}
       imageAlt={`Water damage restoration in ${place.name}`}
       landingPage={`coverage-${place.slug}`}
+      beforeAfter={{ pairs: RESTORATION_PAIRS, firstId: "basement-flood" }}
       ctaTitle={`Expert Water Damage Restoration in ${place.name}`}
       ctaCopy="Professional restoration with guaranteed results"
     >

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ExternalLink, Mail, MapPin, Phone } from "lucide-react";
 import { FIRM } from "@/lib/firm";
 import { PLACES } from "@/lib/territory";
-import { TRADES } from "@/lib/trades";
+import { PROTECTION_TRADES, RESTORATION_TRADES } from "@/lib/trades";
 
 export function SiteFooter() {
   return (
@@ -53,7 +53,15 @@ export function SiteFooter() {
             <li>
               <Link href="/emergency">Emergency flood repair</Link>
             </li>
-            {TRADES.map((trade) => (
+            {RESTORATION_TRADES.map((trade) => (
+              <li key={trade.slug}>
+                <Link href={`/work/${trade.slug}`}>{trade.name}</Link>
+              </li>
+            ))}
+            <li>
+              <Link href="/basement-protection">Basement protection</Link>
+            </li>
+            {PROTECTION_TRADES.map((trade) => (
               <li key={trade.slug}>
                 <Link href={`/work/${trade.slug}`}>{trade.name}</Link>
               </li>

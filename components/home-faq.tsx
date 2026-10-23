@@ -1,15 +1,16 @@
 import { FaqJsonLd } from "@/components/faq-json-ld";
-import { QUESTIONS } from "@/lib/questions";
+import { QUESTIONS, type Question } from "@/lib/questions";
 import { ArrowRight } from "lucide-react";
 
 export function HomeFaq({
   title = "Frequently asked questions",
   subtitle = "Shield water damage restoration — serving Chicago from the Loop to the neighborhoods.",
+  items = QUESTIONS.slice(0, 6),
 }: {
   title?: string;
   subtitle?: string;
+  items?: Question[];
 }) {
-  const items = QUESTIONS.slice(0, 6);
 
   return (
     <section className="section home-faq" id="faq">

@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/work" },
   title: "Water damage restoration services",
   description:
-    "Shield Chicago restoration services: pump-out, structural dry-out, basement flooding, sewage backups, burst pipes, ceiling leaks, commercial water damage, floors, walls, waterproofing, and mold.",
+    "Shield Chicago services: pump-out, structural dry-out, basement flooding, sewage backups, burst pipes, ceiling leaks, commercial water damage, floors and walls, plus basement waterproofing, overhead sewers, foundation repair, radon mitigation and sewer lining.",
 };
 
 export default function WorkIndex() {
@@ -16,7 +16,7 @@ export default function WorkIndex() {
       pill="Chicago's 24/7 Emergency Flood Response"
       heroLead="Water Damage"
       heroAccent="Restoration Services"
-      lede="Extraction, structural drying, floors, walls, kitchens, baths, waterproofing, and mold — one crew family from the first gallon to the last coat of paint."
+      lede="Extraction, structural drying, floors, walls, kitchens and baths, then the fixes that stop the next flood: overhead sewers, waterproofing, foundation cracks and radon."
       cta="Get Emergency Service"
       image={SERVICE_PHOTO.extraction}
       imageAlt="Emergency water extraction on a Chicago property"

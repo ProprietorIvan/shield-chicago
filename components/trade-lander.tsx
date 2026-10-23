@@ -1,10 +1,15 @@
 import { SERVICE_PHOTO, ServicePageFrame } from "@/components/service-page-frame";
+import { beforeAfterFirstId, PROTECTION_PAIRS, RESTORATION_PAIRS } from "@/lib/before-after";
+import { PROTECTION_QUESTIONS } from "@/lib/questions";
 import type { Trade } from "@/lib/trades";
 import {
+  ArrowUpFromLine,
+  BatteryCharging,
   CheckCircle2,
   Clock,
   Droplets,
   Fan,
+  FileCheck,
   Gauge,
   Hammer,
   Layers,
@@ -50,18 +55,6 @@ const FEATURES: Record<string, { icon: LucideIcon; title: string; description: s
     { icon: Clock, title: "Fast Response", description: "Supply-line and overflow losses contained quickly" },
     { icon: Shield, title: "Plumber Coordination", description: "If the break is still live, we work with your plumber" },
   ],
-  "keep-dry": [
-    { icon: Droplets, title: "Source Diagnosis", description: "Sewer, storm, or a plumbing break — named correctly" },
-    { icon: Shield, title: "Interior Detailing", description: "Where it failed, not a coating sold as a system" },
-    { icon: Clock, title: "Sequenced With Drying", description: "Waterproofing after the structure is actually dry" },
-    { icon: Layers, title: "Membranes & Drains", description: "Valves and drainage that match the building" },
-  ],
-  mold: [
-    { icon: Search, title: "Source First", description: "If the board is still wet, we do not paint over it" },
-    { icon: Shield, title: "Clean Line Removal", description: "Colonized material cut out — not fogged and left" },
-    { icon: Clock, title: "Part of the Water File", description: "Mold work is restoration, not a separate scare product" },
-    { icon: Gauge, title: "Metered Close-Up", description: "Walls close only after the reading agrees" },
-  ],
   "sewage-backup": [
     { icon: Shield, title: "Full Containment", description: "The rest of the house stays clean while we work" },
     { icon: Droplets, title: "Sewage Extraction", description: "Contaminated water and materials removed safely" },
@@ -92,17 +85,55 @@ const FEATURES: Record<string, { icon: LucideIcon; title: string; description: s
     { icon: Gauge, title: "Daily Logs", description: "Moisture readings and photos for managers and insurers" },
     { icon: Wrench, title: "One Contact", description: "A single point of contact from extraction to rebuild" },
   ],
+  waterproofing: [
+    { icon: Search, title: "Find the Entry Point", description: "Moisture readings on walls, floor joint and sump before any quote" },
+    { icon: Layers, title: "Drain Tile & Membrane", description: "Water collected at the footing and led to a sealed sump" },
+    { icon: BatteryCharging, title: "Battery Backup", description: "A second pump that keeps running when the storm cuts the power" },
+    { icon: Shield, title: "Written Warranty", description: "On the installed system, from one company" },
+  ],
+  "flood-control": [
+    { icon: Search, title: "Sewer Camera First", description: "Recorded video of the main line before we recommend anything" },
+    { icon: ArrowUpFromLine, title: "Overhead Sewer", description: "Basement drains lifted above the street sewer" },
+    { icon: Wrench, title: "Backwater Valves", description: "A one-way valve where an overhead conversion isn't needed" },
+    { icon: FileCheck, title: "Permitted Work", description: "Licensed plumbing crews, permit and inspection included" },
+  ],
+  "foundation-repair": [
+    { icon: Search, title: "Measured, Not Guessed", description: "Every crack and any bowing measured and photographed" },
+    { icon: Droplets, title: "Crack Injection", description: "Leaking cracks sealed from the inside, usually in a day" },
+    { icon: Layers, title: "Wall Bracing", description: "Carbon fiber straps or steel where the wall is moving" },
+    { icon: Shield, title: "Written Warranty", description: "On every sealed crack" },
+  ],
+  "radon-mitigation": [
+    { icon: Gauge, title: "Test First", description: "A short-term test in the lowest lived-in level" },
+    { icon: Fan, title: "Sub-Slab System", description: "Vent pipe and quiet fan that pull radon from under the slab" },
+    { icon: Layers, title: "Sealed Sump & Cracks", description: "Airtight lid that still works with your sump pump" },
+    { icon: FileCheck, title: "Retest to Prove It", description: "Every install is tested again afterwards" },
+  ],
+  "sewer-lining": [
+    { icon: Search, title: "Camera Inspection", description: "Video of the whole line, with problems located by distance" },
+    { icon: Wrench, title: "Roots Cleared", description: "Roots and scale cut back before lining" },
+    { icon: Layers, title: "Cured-in-Place Liner", description: "A new pipe inside the old one, cracks and joints sealed" },
+    { icon: Shield, title: "No Torn-Up Yard", description: "Little or no digging through lawn or driveway" },
+  ],
 };
 
 export function TradeLander({ trade }: { trade: Trade }) {
   const features = FEATURES[trade.slug] ?? FEATURES["pump-out"];
+  const protection = trade.family === "protection";
 
   return (
     <ServicePageFrame
-      breadcrumbs={[
-        { label: "Services", url: "/work" },
-        { label: trade.name, url: `/work/${trade.slug}` },
-      ]}
+      breadcrumbs={
+        protection
+          ? [
+              { label: "Basement protection", url: "/basement-protection" },
+              { label: trade.name, url: `/work/${trade.slug}` },
+            ]
+          : [
+              { label: "Services", url: "/work" },
+              { label: trade.name, url: `/work/${trade.slug}` },
+            ]
+      }
       pill={trade.pill}
       heroLead={trade.heroLead}
       heroAccent={trade.heroAccent}
@@ -111,11 +142,34 @@ export function TradeLander({ trade }: { trade: Trade }) {
       image={trade.image}
       imageAlt={trade.alt}
       landingPage={trade.slug}
+      beforeAfter={
+        protection
+          ? {
+              pairs: PROTECTION_PAIRS,
+              firstId: beforeAfterFirstId(trade.slug),
+              heading: "Fix it once. Keep the basement dry.",
+              sub: "Drag the slider to see the fix: the cause found, the system installed, the basement dry through the next storm.",
+            }
+          : { pairs: RESTORATION_PAIRS, firstId: beforeAfterFirstId(trade.slug) }
+      }
+      {...(protection
+        ? {
+            formTitle: "Book a basement inspection",
+            formSubtitle: "We find the cause, then give you a written plan and quote before any work starts",
+            submitLabel: "Request an Inspection",
+            ctaTitle: "Keep Your Basement Dry for Good",
+            ctaCopy: "One company from inspection to warranty",
+            faqItems: PROTECTION_QUESTIONS,
+            faqSubtitle: "Shield basement protection, serving Chicago and the North Shore.",
+          }
+        : {})}
     >
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold mb-4 text-ink">Professional Restoration Services</h2>
+            <h2 className="text-4xl font-bold mb-4 text-ink">
+              {protection ? "Fixed at the Cause" : "Professional Restoration Services"}
+            </h2>
             <p className="text-lg text-ink-soft">{trade.blurb}</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -140,7 +194,11 @@ export function TradeLander({ trade }: { trade: Trade }) {
           <div className="max-w-7xl mx-auto px-4">
             <div className="text-center mb-16">
               <h2 className="text-4xl font-bold mb-4 text-ink">Our Services</h2>
-              <p className="text-lg text-ink-soft">Complete water damage restoration solutions</p>
+              <p className="text-lg text-ink-soft">
+                {protection
+                  ? "What goes into the job, done by licensed crews"
+                  : "Complete water damage restoration solutions"}
+              </p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               {trade.offerings.map((type) => (
