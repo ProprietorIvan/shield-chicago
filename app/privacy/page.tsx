@@ -139,6 +139,7 @@ export default function PrivacyPage() {
                 <li>
                   Automatically as you navigate through the site, using cookies and other tracking
                   technologies.
+                  {" "}We use Glyde Heatmaps (glyde.ai) to see how visitors use this site: it keeps a random visitor ID in your browser&rsquo;s local storage and records clicks, scrolling and the pages as you saw them, with anything typed into forms masked. Recordings are kept for 30 days, the rest for 90 days.
                 </li>
                 <li>From third parties, for example, our business partners.</li>
               </ul>

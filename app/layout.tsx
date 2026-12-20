@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
+import Script from "next/script";
 import { Outfit } from "next/font/google";
 import { GoogleAdsTag } from "@/components/google-ads-tag";
 import { GoogleAdsTracker } from "@/components/google-ads-tracker";
@@ -99,6 +100,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SiteNav />
         {children}
         <SiteFooter />
+        <Script src="https://glyde.ai/hm.js" data-site="hm_d49fbc4ede7b" strategy="afterInteractive" />
         <Analytics />
       </body>
     </html>
